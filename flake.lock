@@ -1,0 +1,186 @@
+{
+  "nodes": {
+    "agenix": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1795823210,
+        "narHash": "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk=",
+        "owner": "ryantm",
+        "repo": "agenix",
+        "rev": "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ryantm",
+        "repo": "agenix",
+        "type": "github"
+      }
+    },
+    "nixos-hardware": {
+      "inputs": {
+        "nixpkgs": [
+          "snowcone",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797081500,
+        "narHash": "sha256-9IrIkP24q8lL2Qz/8d5hYRzlhDS9XdkPXGpvbwTc368=",
+        "owner": "NixOS",
+        "repo": "nixos-hardware",
+        "rev": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "master",
+        "repo": "nixos-hardware",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1790340521,
+        "narHash": "sha256-cRrWlIjVRJ6BHDr9caUdXsZ3owzWIKYHpNmGPHBInIU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f5c082a40f7571c266e74e80ae2e68aadd8a9fc7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1797719385,
+        "narHash": "sha256-UgwRsfGoNoMjKFOyAY/xWPsF2XcxUUAt54h///W4ceU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "278fc0985ac9e8660f513971a9192699f0b63dd1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "qkqemunix": {
+      "inputs": {
+        "nixpkgs": [
+          "snowcone",
+          "nixpkgs"
+        ],
+        "test-vm": "test-vm"
+      },
+      "locked": {
+        "lastModified": 1797383549,
+        "narHash": "sha256-6FxZPlXOLch+OderiRfZZHuq1uP7G6ZOCbeHEyTcfC8=",
+        "owner": "jimurrito",
+        "repo": "qkqemunix",
+        "rev": "1e921a57d5ab3a86117026ac5f693a16345fa41c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jimurrito",
+        "repo": "qkqemunix",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "snowcone": "snowcone"
+      }
+    },
+    "snowcone": {
+      "inputs": {
+        "agenix": "agenix",
+        "nixos-hardware": "nixos-hardware",
+        "nixpkgs": "nixpkgs_2",
+        "qkqemunix": "qkqemunix",
+        "test-vm": "test-vm_2",
+        "vpn-confinement": "vpn-confinement"
+      },
+      "locked": {
+        "lastModified": 1797981285,
+        "narHash": "sha256-JcTHFPRirUgAvFSq9LorKqJu5b4vTXSameoZwIK+rTU=",
+        "owner": "jimurrito",
+        "repo": "snowcone",
+        "rev": "49ab2c6fdc9de46db29d2c944b73adc6ae5d3ed2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jimurrito",
+        "repo": "snowcone",
+        "type": "github"
+      }
+    },
+    "test-vm": {
+      "inputs": {
+        "nixpkgs": [
+          "snowcone",
+          "qkqemunix",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797382130,
+        "narHash": "sha256-mkW1QgIzdzYVqwNEZHGwGu5WsE908rXuQPJ9BFIPR3g=",
+        "owner": "jimurrito",
+        "repo": "nixos-test-vm",
+        "rev": "644bc3429b3ca123e35ace4f8e926108a7f1b762",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jimurrito",
+        "repo": "nixos-test-vm",
+        "type": "github"
+      }
+    },
+    "test-vm_2": {
+      "inputs": {
+        "nixpkgs": [
+          "snowcone",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797382130,
+        "narHash": "sha256-mkW1QgIzdzYVqwNEZHGwGu5WsE908rXuQPJ9BFIPR3g=",
+        "owner": "jimurrito",
+        "repo": "nixos-test-vm",
+        "rev": "644bc3429b3ca123e35ace4f8e926108a7f1b762",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jimurrito",
+        "repo": "nixos-test-vm",
+        "type": "github"
+      }
+    },
+    "vpn-confinement": {
+      "locked": {
+        "lastModified": 1796942940,
+        "narHash": "sha256-b+WGxoM76hqS2oGzGmqbSLLsF622stZf4FCMEM5Z0zM=",
+        "owner": "Maroka-chan",
+        "repo": "VPN-Confinement",
+        "rev": "73836e4c0ea2d6bab55f985bf0b4d699b28fb8df",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Maroka-chan",
+        "repo": "VPN-Confinement",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
