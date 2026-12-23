@@ -1,6 +1,6 @@
 {
   system = {
-    hostName = "snowcone";
+    hostName = "test";
     userName = "user"; # Defaults to "user"
     userPwd = "snowcone"; # Initial password for user
     # ssh.authorizedKeys = [ "ssh-ed25519 AAAA... you@laptop" ]; # turns off SSH password login
