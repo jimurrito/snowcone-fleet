@@ -109,11 +109,11 @@
         "vpn-confinement": "vpn-confinement"
       },
       "locked": {
-        "lastModified": 1797984982,
-        "narHash": "sha256-X4wqCwGXS7xQuMjRKkIgko+4RtF+GjOZpPYXe0rn2fY=",
+        "lastModified": 1798000008,
+        "narHash": "sha256-PnSHgJC8ibBGCQqx0ziRyMjzucY4cKhmVEEdPo8oE3E=",
         "owner": "jimurrito",
         "repo": "snowcone",
-        "rev": "8fa18ac55ed79ee08c69f2a1dd33f3b6b859a33f",
+        "rev": "18c19fe8f6f4ac376743e85243812b9c833dc828",
         "type": "github"
       },
       "original": {
