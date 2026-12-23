@@ -1,7 +1,7 @@
 let
   zenbook = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEGB2G/CHZmS+0pua9buu19aLTcG54LnYi5cJChcvWwf james@zenbook";
   # Fleet
-  test = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIESLwy+ZaphKj4iYTdjME/G4f2OgJAwwM3r8mDXDhVeZ user@snowcone";
+  test = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF96pxH6xjsAXrFLXX5V+n2XttLM/y35IdMglJ/tRym1 user@test";
   rome = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMAwryK9fnZEb/mMyaajtEsnH+kqQKLIEH+sViK4ERhc colin@rome";
   
 in
