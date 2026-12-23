@@ -41,7 +41,7 @@
       };
       wireGuard = {
         enable = true;
-        configFile = ./secrets/test.wgconf.age; # agenix-encrypted wg-quick .conf from your provider
+        configFile = ../../secrets/test.wgconf.age; # agenix-encrypted wg-quick .conf from your provider
       };
     };
     # nginx reverse proxy: <app>.<domainName> for every enabled app, LAN-only by default
