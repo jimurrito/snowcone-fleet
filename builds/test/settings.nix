@@ -46,8 +46,8 @@
     };
     # nginx reverse proxy: <app>.<domainName> for every enabled app, LAN-only by default
     nginx = {
-      enable = false;
-      # domainName = "home.example.com"; # point *.home.example.com at this machine in DNS
+      enable = true;
+      domainName = "home.example.com"; # point *.home.example.com at this machine in DNS
       # homepage = true; # links page on the bare domain / IP
       # sites = { homeassistant = "http://127.0.0.1:8123"; }; # extra sites
       # externalEndpoints = [ "jellyfin.home.example.com" ]; # reachable from the internet

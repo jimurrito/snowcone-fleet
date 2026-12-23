@@ -12,6 +12,6 @@ in
   ];
   "rome.wgconf.age".publicKeys = [
     zenbook
-    test
+    rome
   ];
 }
