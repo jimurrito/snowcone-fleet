@@ -1,0 +1,82 @@
+#
+# Weekly flake update.
+# Updates flake.lock, dry-builds every nixosConfiguration, and commits the new
+# lock file back to main only if every machine evaluates successfully.
+#
+name: flake-update
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch: # allow manual runs from the Actions tab
+
+jobs:
+  update:
+    # Runs directly on the NixOS runner host (label "nixos", host executor),
+    # using the host's nix daemon and store. Every tool comes from a nix shell
+    # and checkout is a plain git clone (no JS actions), so the runner host
+    # only needs `nix` on its PATH.
+    runs-on: nixos
+    defaults:
+      run:
+        shell: nix shell nixpkgs#bash nixpkgs#coreutils nixpkgs#git --command bash -e {0}
+        working-directory: repo
+    env:
+      NIX_CONFIG: |
+        experimental-features = nix-command flakes
+        accept-flake-config = false
+    steps:
+      # Plain git clone instead of actions/checkout, which would need node.
+      # Auth uses a basic-auth header (same as actions/checkout) so the
+      # token never lands in the remote URL or .git/config.
+      - name: Checkout
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -rf repo
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraHeader="Authorization: basic $auth" \
+            clone --branch main --depth 1 \
+            "${{ github.server_url }}/${{ github.repository }}.git" repo
+
+      - name: Update flake inputs
+        run: nix flake update
+
+      - name: Dry-build all machines
+        run: |
+          hosts=$(nix eval --raw .#nixosConfigurations --apply 'c: builtins.concatStringsSep " " (builtins.attrNames c)')
+          echo "Machines: $hosts"
+
+          failed=""
+          for host in $hosts; do
+            echo "::group::$host"
+            if nix build --dry-run ".#nixosConfigurations.${host}.config.system.build.toplevel"; then
+              echo "PASS: $host"
+            else
+              echo "FAIL: $host"
+              failed="$failed $host"
+            fi
+            echo "::endgroup::"
+          done
+
+          if [ -n "$failed" ]; then
+            echo "Dry-build failed for:$failed"
+            exit 1
+          fi
+          echo "All machines passed."
+
+      - name: Commit and push flake.lock
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- flake.lock; then
+            echo "flake.lock unchanged, nothing to commit."
+            exit 0
+          fi
+          git config user.name "forgejo-actions"
+          git config user.email "forgejo-actions@noreply.localhost"
+          git add flake.lock
+          git commit -m "nix flake update (automated)"
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraHeader="Authorization: basic $auth" push origin HEAD:main
