@@ -28,7 +28,7 @@
     downloader = {
       qBittorrent.enable = true;
       wireGuard = {
-        enable = true;
+        enable = false;
         configFile = ../../secrets/rome.wgconf.age;
       };
     };
